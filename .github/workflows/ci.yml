@@ -1,0 +1,32 @@
+# Builds both variants of DOSINPUT.COM, lints the Python, and runs the tests
+# that need no emulator. The end-to-end replay under DOSBox-X (`just test`)
+# runs locally: CI has no DOSBox-X with the integration device.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install NASM
+        run: sudo apt-get update && sudo apt-get install -y nasm
+      - uses: astral-sh/setup-uv@v6
+      - name: Build the default and the trace variant
+        run: |
+          mkdir -p build
+          nasm -f bin -Werror -o build/DOSINPUT.COM src/dosinput.asm
+          nasm -f bin -Werror -DTRACE_START=1 -DTRACE_END=100 -o build/DOSINPUT-TRACE.COM src/dosinput.asm
+          nasm -f bin -Werror -o build/EVLOG.COM tests/evlog.asm
+      - name: Lint
+        run: |
+          uvx ruff check tests tools
+          uvx ruff format --check tests tools
+      - name: Trace decoder tests (the DOSBox-X witness test skips itself)
+        run: uv run tests/test_trace.py -v

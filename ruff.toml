@@ -1,0 +1,6 @@
+target-version = "py314"
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PL", "PTH"]
+ignore = ["PLR2004"]

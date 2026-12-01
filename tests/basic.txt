@@ -1,0 +1,8 @@
+# The test script: every verb, absolute and relative ticks, and a click
+# whose release comes due after the line below it.
+10      move 200 100
++5      click left 3        # down at 15, up at 18
++5      Move 104 50         # verbs and names in any case
++5      click right 6       # down at 25, up at 31 ...
++2      key a               # ... after this, at 27
++10     scan 0x1e 9E        # hex with or without 0x

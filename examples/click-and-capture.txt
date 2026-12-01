@@ -1,0 +1,6 @@
+# Wait for the program to come up, point at (320, 240), click, and take a
+# screenshot a second later. Coordinates are the mouse driver's: whatever
+# range the program set with INT 33h functions 07h and 08h.
+90      move 320 240
++5      click left
++18     capture image

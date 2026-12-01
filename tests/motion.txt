@@ -1,0 +1,11 @@
+# The motion test: run after CAPMOUSE /C. Each motion must come back from
+# INT 33h function 0Bh exactly, once, with a move event where the pointer
+# is; a move between them adds no mickeys.
+10      move 200 100
++5      motion 5 -3
++5      MOTION -100 +40     # signs either way, verbs in any case
++5      motion 1 2          # two on one tick: the driver adds them up
++0      motion 3 4
++5      move 300 150        # no mickeys
++5      motion -32768 32767 # the extremes
++5      motion 0 0          # a move event, nothing to read
